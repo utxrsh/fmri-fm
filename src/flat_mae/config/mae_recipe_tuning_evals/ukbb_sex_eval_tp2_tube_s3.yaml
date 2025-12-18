@@ -1,0 +1,60 @@
+# Name of the run. For output directory and wandb.
+# name: ukbb_sex_eval_tp2_tube_s3
+# name: ukbb_sex_eval_tp2_tube_s3_pretrain_bs128
+name: ukbb_sex_eval_tp2_tube_s3_pretrain_bs32
+
+# Prediction task
+#   - classification
+#   - regression
+task: classification
+
+# Use the tp2 tube-masked MAE checkpoint.
+# pretrain_ckpt: /teamspace/gcs_folders/share/fmri-fm/utkarsh/experiments/pretrain_mae/bs64_tp2_tube_local_lr1e-3_e100/checkpoint-last.pth
+# pretrain_ckpt: /teamspace/gcs_folders/share/fmri-fm/utkarsh/experiments/pretrain_mae/bs128_tp2_tube_local_lr1e-3_e100/checkpoint-last.pth
+pretrain_ckpt: /teamspace/gcs_folders/share/fmri-fm/utkarsh/experiments/pretrain_mae/bs32_tp2_tube_local_lr1e-3_e100/checkpoint-last.pth
+
+# Model/image settings to match the checkpoint.
+img_size: [224, 560]
+in_chans: 1
+patch_size: 16
+num_frames: 16
+t_patch_size: 2
+masking: tube
+
+# Root output directory. Relative paths are anchored to /teamspace/gcs_folders/share/fmri-fm/${SHARE_USER}.
+output_dir: experiments/mae_recipe_tuning_evals
+
+wandb: true
+wandb_project: fMRI-MAE-recipe-tuning-evals
+wandb_entity: null
+
+# Datasets
+datasets:
+  ukbb-train:
+    # root: s3://medarc/fmri-fm/datasets/flat-clips/ukbb-train-clips-16t
+    root: /teamspace/gcs_folders/share/fmri-fm/datasets/flat-clips/ukbb-train-clips-16t
+    shuffle: true
+
+  ukbb-val:
+    # root: s3://medarc/fmri-fm/datasets/flat-clips/ukbb-val-clips-16t
+    root: /teamspace/gcs_folders/share/fmri-fm/datasets/flat-clips/ukbb-val-clips-16t
+    shuffle: false
+
+  ukbb-test:
+    # root: s3://medarc/fmri-fm/datasets/flat-clips/ukbb-test-clips-16t
+    root: /teamspace/gcs_folders/share/fmri-fm/datasets/flat-clips/ukbb-test-clips-16t
+    shuffle: false
+
+# Dataset names for special subsets.
+train_dataset: ukbb-train
+val_dataset: ukbb-val
+test_dataset: ukbb-test
+
+target_id_map: null
+target_key: target
+
+# Number of target classes for classification, or target dimension for regression.
+num_classes: 2
+
+batch_size: 64
+accum_iter: 2

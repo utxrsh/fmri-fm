@@ -14,7 +14,8 @@ loss_function: mse
 # Description of the run. Goes in wandb notes.
 notes: null
 
-output_dir: checkpoints
+# Root output directory. Relative paths are anchored to /teamspace/gcs_folders/share/fmri-fm/${SHARE_USER}.
+output_dir: experiments
 
 # Standard image size of fmri flat datasets.
 # Used when creating the model for setting up the patch embedding and such.
